@@ -622,25 +622,7 @@
                         </p>
                       </div>
                 </div>
-                <div class="relative group" tabindex="0">
-                  <button class="flex items-center gap-1.5 bg-surface-container-lowest text-on-surface text-xs font-semibold pl-3 pr-2 py-1.5 rounded-xl border border-outline-variant/40 hover:bg-surface-container-low focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all cursor-pointer whitespace-nowrap" id="sede-btn" type="button">
-                    <span class="material-symbols-outlined text-primary text-sm">location_on</span>
-                    <span id="sede-label">Todas las sedes</span>
-                    <span class="material-symbols-outlined text-on-surface-variant text-lg">expand_more</span>
-                  </button>
-                  <div class="hidden absolute left-0 top-full mt-1 bg-white rounded-xl shadow-xl border border-zinc-100 py-2 z-50 group-focus-within:block" id="sede-dropdown" style="min-width:calc(100% + 30px)">
-                    <button class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary hover:text-white transition-colors whitespace-nowrap" type="button" onclick="seleccionarSede('todas',this)">Todas las sedes</button>
-                    <button class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary hover:text-white transition-colors whitespace-nowrap" type="button" onclick="seleccionarSede('zona-norte',this)">Zona Norte</button>
-                    <button class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary hover:text-white transition-colors whitespace-nowrap" type="button" onclick="seleccionarSede('zona-sur',this)">Zona Sur</button>
-                    <button class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary hover:text-white transition-colors whitespace-nowrap" type="button" onclick="seleccionarSede('zona-este',this)">Zona Este</button>
-                    <button class="w-full text-left px-4 py-2.5 text-sm hover:bg-primary hover:text-white transition-colors whitespace-nowrap" type="button" onclick="seleccionarSede('zona-oeste',this)">Zona Oeste</button>
-                  </div>
-                </div>
-                <button class="border border-outline-variant/30 text-on-surface hover:bg-surface-container-low font-bold py-2 px-4 rounded-xl flex items-center gap-2 transition-colors shrink-0">
-                  <span class="material-symbols-outlined text-sm">description</span>
-                  Informe
-                </button>
-              </div>
+
               </div>
 
                 <div
@@ -814,20 +796,19 @@
                 </h1>
               </div>
 
-              <div class="flex items-center gap-4 shrink-0">
-                <div class="relative">
-                  <span
-                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg"
-                    >search</span
-                  >
-                  <input
-                    class="w-56 pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant/40 rounded-xl font-headline text-sm font-medium text-on-surface placeholder:text-slate-400 focus:border-primary/40 focus:ring-0 transition-all outline-none"
-                    id="search-venta"
-                    placeholder="Buscar venta..."
-                    type="text"
-                    oninput="filterVentas()"
-                  />
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-black uppercase tracking-wider text-on-surface-variant">Sede:</span>
+                  <select id="sede-filter" class="text-sm font-medium bg-surface-container-lowest border border-outline-variant/40 rounded-xl px-3 py-2 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" onchange="filterVentas()">
+                    <option value="todas">Todas</option>
+                    <option value="sur">Sur</option>
+                    <option value="norte">Norte</option>
+                  </select>
                 </div>
+                <button class="bg-primary text-white hover:bg-primary-dim font-bold py-2 px-5 rounded-xl flex items-center gap-2 transition-all duration-300 shrink-0 shadow-md">
+                  <span class="material-symbols-outlined text-sm">description</span>
+                  Informe
+                </button>
               </div>
             </div>
 
@@ -926,6 +907,14 @@
                     -
                   </p>
                 </div>
+              </div>
+            </div>
+
+            <!-- Search -->
+            <div class="flex justify-end shrink-0">
+              <div class="relative w-64">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+                <input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant/40 rounded-xl font-headline text-sm font-medium text-on-surface placeholder:text-slate-400 focus:border-primary/40 focus:ring-0 transition-all outline-none" id="search-venta" placeholder="Buscar venta..." type="text" oninput="filterVentas()" />
               </div>
             </div>
 
@@ -1066,32 +1055,32 @@
       });
 
       const ventasData = [
-        { fecha: "20/05/2026", hora: "09:15", cliente: "Juan Pérez", productos: "Protein Shake x2, Barra Energética x1", metodo: "Efectivo", total: 12.00 },
-        { fecha: "20/05/2026", hora: "10:30", cliente: "María García", productos: "Bebida Isotónica x3, Agua Mineral x1", metodo: "Tarjeta", total: 9.50 },
-        { fecha: "20/05/2026", hora: "11:00", cliente: "Carlos Rodríguez", productos: "Pre-Workout Blast x1", metodo: "QR", total: 35.00 },
-        { fecha: "20/05/2026", hora: "11:45", cliente: "Anónimo", productos: "Toalla Microfibra x1, Shaker 700ml x1", metodo: "Efectivo", total: 17.50 },
-        { fecha: "20/05/2026", hora: "12:20", cliente: "Ana Martínez", productos: "Vitamin Complex x2, Barra Proteína x3", metodo: "Tarjeta", total: 45.40 },
-        { fecha: "20/05/2026", hora: "13:10", cliente: "Diego López", productos: "Guantes de Gimnasio x1, Cuerda de Saltar x1", metodo: "Efectivo", total: 24.50 },
-        { fecha: "20/05/2026", hora: "14:00", cliente: "Elena Gómez", productos: "Bebida Isotónica x2, Agua Vitaminada x1", metodo: "QR", total: 7.20 },
-        { fecha: "20/05/2026", hora: "14:45", cliente: "Sofía Luna", productos: "Creatina Monohidrato x1, Shaker 700ml x1", metodo: "Tarjeta", total: 28.49 },
-        { fecha: "20/05/2026", hora: "15:30", cliente: "Lucas Marín", productos: "Barra Energética x5, Agua Mineral x2", metodo: "Efectivo", total: 13.00 },
-        { fecha: "20/05/2026", hora: "16:00", cliente: "Fernando Ruiz", productos: "Muñequeras x2, Straps Levantamiento x1", metodo: "Tarjeta", total: 19.50 },
-        { fecha: "19/05/2026", hora: "08:50", cliente: "Gabriela Díaz", productos: "Protein Shake x1, Café Espresso x1", metodo: "Efectivo", total: 6.50 },
-        { fecha: "19/05/2026", hora: "09:30", cliente: "Hugo Sánchez", productos: "Bebida Isotónica x4", metodo: "QR", total: 10.00 },
-        { fecha: "19/05/2026", hora: "10:15", cliente: "Isabel Castro", productos: "Barra Energética x3, Jugo Naranja x2", metodo: "Tarjeta", total: 9.30 },
-        { fecha: "19/05/2026", hora: "11:00", cliente: "Javier Morales", productos: "Pre-Workout Blast x2, Creatina 300g x1", metodo: "Efectivo", total: 48.00 },
-        { fecha: "19/05/2026", hora: "12:40", cliente: "Karla Herrera", productos: "Agua Mineral x3, Té Verde x2", metodo: "Efectivo", total: 7.20 },
-        { fecha: "19/05/2026", hora: "14:20", cliente: "Luis Ortega", productos: "Shaker 600ml x2, Guantes Gym x1", metodo: "Tarjeta", total: 18.50 },
-        { fecha: "19/05/2026", hora: "15:00", cliente: "Mónica Flores", productos: "Vitamin Complex x1, Barra Energética x4", metodo: "QR", total: 26.60 },
-        { fecha: "19/05/2026", hora: "16:30", cliente: "Nicolás Jiménez", productos: "Cinturón Gym x1, Magnesio Líquido x2", metodo: "Efectivo", total: 27.00 },
-        { fecha: "19/05/2026", hora: "17:15", cliente: "Olga Torres", productos: "Agua con Gas x2, Mix Frutos Secos x1", metodo: "Tarjeta", total: 6.50 },
-        { fecha: "18/05/2026", hora: "08:30", cliente: "Pablo Romero", productos: "Bebida Isotónica x2, Barra Proteína x3", metodo: "Efectivo", total: 14.00 },
-        { fecha: "18/05/2026", hora: "10:00", cliente: "Rosa Vargas", productos: "Toalla Microfibra x1, Shaker 700ml x1", metodo: "QR", total: 17.50 },
-        { fecha: "18/05/2026", hora: "11:30", cliente: "Sergio Silva", productos: "Creatina Monohidrato x2", metodo: "Efectivo", total: 45.98 },
-        { fecha: "18/05/2026", hora: "13:00", cliente: "Teresa Rojas", productos: "Pre-Workout Blast x1, Vitamin Complex x1", metodo: "Tarjeta", total: 53.20 },
-        { fecha: "18/05/2026", hora: "15:45", cliente: "Uriel Mendoza", productos: "Agua Mineral x5", metodo: "Efectivo", total: 6.00 },
-        { fecha: "18/05/2026", hora: "17:00", cliente: "Verónica Fuentes", productos: "Guantes de Gimnasio x1, Muñequeras x1", metodo: "Tarjeta", total: 22.00 },
-        { fecha: "18/05/2026", hora: "18:10", cliente: "Walter Núñez", productos: "Barra Energética x6, Bebida Isotónica x2", metodo: "Efectivo", total: 17.60 },
+        { fecha: "20/05/2026", hora: "09:15", cliente: "Juan Pérez", productos: "Protein Shake x2, Barra Energética x1", metodo: "Efectivo", total: 12.00, sede: "sur" },
+        { fecha: "20/05/2026", hora: "10:30", cliente: "María García", productos: "Bebida Isotónica x3, Agua Mineral x1", metodo: "Tarjeta", total: 9.50, sede: "norte" },
+        { fecha: "20/05/2026", hora: "11:00", cliente: "Carlos Rodríguez", productos: "Pre-Workout Blast x1", metodo: "QR", total: 35.00, sede: "sur" },
+        { fecha: "20/05/2026", hora: "11:45", cliente: "Anónimo", productos: "Toalla Microfibra x1, Shaker 700ml x1", metodo: "Efectivo", total: 17.50, sede: "norte" },
+        { fecha: "20/05/2026", hora: "12:20", cliente: "Ana Martínez", productos: "Vitamin Complex x2, Barra Proteína x3", metodo: "Tarjeta", total: 45.40, sede: "sur" },
+        { fecha: "20/05/2026", hora: "13:10", cliente: "Diego López", productos: "Guantes de Gimnasio x1, Cuerda de Saltar x1", metodo: "Efectivo", total: 24.50, sede: "norte" },
+        { fecha: "20/05/2026", hora: "14:00", cliente: "Elena Gómez", productos: "Bebida Isotónica x2, Agua Vitaminada x1", metodo: "QR", total: 7.20, sede: "sur" },
+        { fecha: "20/05/2026", hora: "14:45", cliente: "Sofía Luna", productos: "Creatina Monohidrato x1, Shaker 700ml x1", metodo: "Tarjeta", total: 28.49, sede: "norte" },
+        { fecha: "20/05/2026", hora: "15:30", cliente: "Lucas Marín", productos: "Barra Energética x5, Agua Mineral x2", metodo: "Efectivo", total: 13.00, sede: "sur" },
+        { fecha: "20/05/2026", hora: "16:00", cliente: "Fernando Ruiz", productos: "Muñequeras x2, Straps Levantamiento x1", metodo: "Tarjeta", total: 19.50, sede: "norte" },
+        { fecha: "19/05/2026", hora: "08:50", cliente: "Gabriela Díaz", productos: "Protein Shake x1, Café Espresso x1", metodo: "Efectivo", total: 6.50, sede: "sur" },
+        { fecha: "19/05/2026", hora: "09:30", cliente: "Hugo Sánchez", productos: "Bebida Isotónica x4", metodo: "QR", total: 10.00, sede: "norte" },
+        { fecha: "19/05/2026", hora: "10:15", cliente: "Isabel Castro", productos: "Barra Energética x3, Jugo Naranja x2", metodo: "Tarjeta", total: 9.30, sede: "sur" },
+        { fecha: "19/05/2026", hora: "11:00", cliente: "Javier Morales", productos: "Pre-Workout Blast x2, Creatina 300g x1", metodo: "Efectivo", total: 48.00, sede: "norte" },
+        { fecha: "19/05/2026", hora: "12:40", cliente: "Karla Herrera", productos: "Agua Mineral x3, Té Verde x2", metodo: "Efectivo", total: 7.20, sede: "sur" },
+        { fecha: "19/05/2026", hora: "14:20", cliente: "Luis Ortega", productos: "Shaker 600ml x2, Guantes Gym x1", metodo: "Tarjeta", total: 18.50, sede: "norte" },
+        { fecha: "19/05/2026", hora: "15:00", cliente: "Mónica Flores", productos: "Vitamin Complex x1, Barra Energética x4", metodo: "QR", total: 26.60, sede: "sur" },
+        { fecha: "19/05/2026", hora: "16:30", cliente: "Nicolás Jiménez", productos: "Cinturón Gym x1, Magnesio Líquido x2", metodo: "Efectivo", total: 27.00, sede: "norte" },
+        { fecha: "19/05/2026", hora: "17:15", cliente: "Olga Torres", productos: "Agua con Gas x2, Mix Frutos Secos x1", metodo: "Tarjeta", total: 6.50, sede: "sur" },
+        { fecha: "18/05/2026", hora: "08:30", cliente: "Pablo Romero", productos: "Bebida Isotónica x2, Barra Proteína x3", metodo: "Efectivo", total: 14.00, sede: "norte" },
+        { fecha: "18/05/2026", hora: "10:00", cliente: "Rosa Vargas", productos: "Toalla Microfibra x1, Shaker 700ml x1", metodo: "QR", total: 17.50, sede: "sur" },
+        { fecha: "18/05/2026", hora: "11:30", cliente: "Sergio Silva", productos: "Creatina Monohidrato x2", metodo: "Efectivo", total: 45.98, sede: "norte" },
+        { fecha: "18/05/2026", hora: "13:00", cliente: "Teresa Rojas", productos: "Pre-Workout Blast x1, Vitamin Complex x1", metodo: "Tarjeta", total: 53.20, sede: "sur" },
+        { fecha: "18/05/2026", hora: "15:45", cliente: "Uriel Mendoza", productos: "Agua Mineral x5", metodo: "Efectivo", total: 6.00, sede: "norte" },
+        { fecha: "18/05/2026", hora: "17:00", cliente: "Verónica Fuentes", productos: "Guantes de Gimnasio x1, Muñequeras x1", metodo: "Tarjeta", total: 22.00, sede: "sur" },
+        { fecha: "18/05/2026", hora: "18:10", cliente: "Walter Núñez", productos: "Barra Energética x6, Bebida Isotónica x2", metodo: "Efectivo", total: 17.60, sede: "norte" },
       ];
 
       let filteredVentas = [...ventasData];
@@ -1196,22 +1185,20 @@
 
       function filterVentas() {
         const term = document.getElementById("search-venta").value.toLowerCase().trim();
+        const sede = document.getElementById("sede-filter").value;
         filteredVentas = ventasData.filter(
-          (v) =>
-            v.cliente.toLowerCase().includes(term) ||
-            v.productos.toLowerCase().includes(term) ||
-            v.metodo.toLowerCase().includes(term) ||
-            v.fecha.includes(term)
+          (v) => {
+            const matchTerm =
+              v.cliente.toLowerCase().includes(term) ||
+              v.productos.toLowerCase().includes(term) ||
+              v.metodo.toLowerCase().includes(term) ||
+              v.fecha.includes(term);
+            const matchSede = sede === "todas" || v.sede === sede;
+            return matchTerm && matchSede;
+          }
         );
         currentPage = 1;
         renderTable();
-      }
-
-      function seleccionarSede(val, btn) {
-        var labels = {todas:'Todas las sedes','zona-norte':'Zona Norte','zona-sur':'Zona Sur','zona-este':'Zona Este','zona-oeste':'Zona Oeste'};
-        document.getElementById('sede-label').textContent = labels[val] || val;
-        btn.closest('.group').querySelector('[id$="-dropdown"]').classList.add('hidden');
-        document.activeElement.blur();
       }
 
       renderTable();
