@@ -880,7 +880,7 @@ href="../dashboard-administrador.html"
                         <label class="font-headline text-sm font-bold text-on-surface" for="notification-type">Tipo de Notificaci&oacute;n</label>
                         <div class="relative group max-w-xs" id="notification-type-container">
                           <input id="notification-type" name="notification-type" onchange="checkFormValidity()" required type="hidden" value="" />
-                          <button class="w-full border-b border-outline-variant/50 text-on-surface font-headline text-sm py-3 px-0 focus:ring-0 focus:border-primary transition-all cursor-pointer font-bold text-left flex justify-between items-center bg-surface-container-low rounded-xl" onclick="toggleCustomDropdown('notification-type-dropdown')" type="button">
+                          <button class="w-full border border-outline-variant/30 text-on-surface font-headline text-sm py-3 px-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all cursor-pointer font-bold text-left flex justify-between items-center bg-surface-container-low rounded-xl" onclick="toggleCustomDropdown('notification-type-dropdown')" type="button">
                             <span class="text-on-surface-variant/70" id="notification-type-display">Seleccionar tipo...</span>
                             <span class="material-symbols-outlined text-xl text-on-surface-variant/70 transition-transform group-focus-within:rotate-180">unfold_more</span>
                           </button>
@@ -926,7 +926,7 @@ href="../dashboard-administrador.html"
 
                       <!-- Recipients -->
                       <div class="flex flex-col gap-3">
-                        <label class="font-headline text-sm font-bold text-on-surface mb-1 text-base pb-1 border-b border-outline-variant/10 w-full mb-2">Destinatarios</label>
+                        <label class="font-headline text-base font-bold text-on-surface pb-1 border-b border-outline-variant/10 w-full mb-3">Destinatarios</label>
                         <div class="flex gap-4 mb-2">
                           <label class="flex items-center gap-2 cursor-pointer group">
                             <input class="w-4 h-4 text-primary focus:ring-primary border-outline-variant bg-surface-container-low" name="destinatario-mode" onchange="toggleRecipientMode('rol'); checkFormValidity()" type="radio" value="rol" />
@@ -949,7 +949,7 @@ href="../dashboard-administrador.html"
                           </label>
                           <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-outline-variant/30 bg-surface-container-low hover:bg-surface-container transition-colors">
                             <input class="form-checkbox h-5 w-5 text-primary border-outline-variant rounded focus:ring-primary focus:ring-offset-0 bg-surface-container-lowest" onchange="checkFormValidity()" type="checkbox" />
-                            <span class="font-body text-sm text-on-surface">administradors</span>
+                            <span class="font-body text-sm text-on-surface">Administradores</span>
                           </label>
                           <label class="flex items-center gap-3 cursor-pointer p-3 rounded-xl border border-outline-variant/30 bg-surface-container-low hover:bg-surface-container transition-colors">
                             <input class="form-checkbox h-5 w-5 text-primary border-outline-variant rounded focus:ring-primary focus:ring-offset-0 bg-surface-container-lowest" onchange="checkFormValidity()" type="checkbox" />
@@ -962,12 +962,11 @@ href="../dashboard-administrador.html"
                             <div class="flex flex-col gap-2">
                               <div class="relative group" id="profile-select-container">
                                 <input id="profile-select" name="profile-select" onchange="handleProfileSelect(); checkFormValidity()" type="hidden" value="" />
-                                <button class="w-full border-outline-variant/50 text-on-surface font-headline text-sm py-3 px-4 focus:ring-0 focus:border-primary transition-all cursor-pointer font-bold text-left flex justify-between items-center bg-surface-container-low rounded-xl border-b" onclick="toggleCustomDropdown('profile-select-dropdown')" type="button">
+                                <button class="w-full border border-outline-variant/30 text-on-surface font-headline text-sm py-3 px-4 focus:ring-2 focus:ring-primary focus:border-primary transition-all cursor-pointer font-bold text-left flex justify-between items-center bg-surface-container-low rounded-xl" onclick="toggleCustomDropdown('profile-select-dropdown')" type="button">
                                   <span class="text-on-surface-variant/70" id="profile-select-display">Seleccionar Perfil</span>
                                   <span class="material-symbols-outlined text-xl text-on-surface-variant/70 transition-transform group-focus-within:rotate-180">unfold_more</span>
                                 </button>
                                 <div class="absolute z-50 w-full mt-1 bg-surface-container-lowest border border-outline-variant/20 rounded-xl shadow-xl overflow-hidden hidden max-h-48 overflow-y-auto" id="profile-select-dropdown">
-                                  <div class="p-3 hover:bg-surface-container-low cursor-pointer text-sm font-bold text-on-surface" onclick="selectProfile('administrador', 'administrador')">administrador</div>
                                   <div class="p-3 hover:bg-surface-container-low cursor-pointer text-sm font-bold text-on-surface" onclick="selectProfile('secretario', 'Secretario')">Secretario</div>
                                   <div class="p-3 hover:bg-surface-container-low cursor-pointer text-sm font-bold text-on-surface" onclick="selectProfile('administrador', 'Administrador')">Administrador</div>
                                   <div class="p-3 hover:bg-surface-container-low cursor-pointer text-sm font-bold text-on-surface" onclick="selectProfile('alumno', 'Alumno')">Alumno</div>
@@ -1008,18 +1007,14 @@ href="../dashboard-administrador.html"
 
                       <div class="flex flex-col-reverse sm:flex-row justify-end gap-4 pt-2">
                         <button
-                          class="font-headline text-sm font-black uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors py-3 px-6 rounded-xl border border-transparent hover:bg-surface-container-low btn-interact"
+                          class="font-headline text-sm font-black uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors py-3 px-6 rounded-xl hover:bg-surface-container-low btn-interact"
                           type="button"
-<<<<<<< HEAD
                           onclick="location.href='Gestion-de-notificaciones-administrador.html'"
-=======
-onclick="location.href='Gestion-de-notificaciones-administrador.html'"
->>>>>>> bda2bd5a7704fa8143fc9dc530744d38d3049846
                         >
                           Cancelar
                         </button>
                         <button
-                          class="bg-primary text-white font-headline text-sm font-black uppercase tracking-widest py-3 px-8 rounded-xl shadow-md hover:bg-opacity-90 transition-all flex items-center justify-center gap-2 btn-interact opacity-50 cursor-not-allowed"
+                          class="bg-primary text-white font-headline text-sm font-black uppercase tracking-widest py-3 px-8 rounded-xl shadow-md hover:bg-primary-dim transition-all flex items-center justify-center gap-2 btn-interact opacity-50 cursor-not-allowed"
                           disabled
                           id="submit-btn"
                           type="submit"
