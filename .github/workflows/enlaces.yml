@@ -1,0 +1,24 @@
+name: Enlaces
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  enlaces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.15"
+      # Every href/src and every JS redirect to a page has to point to a file that
+      # exists, with the exact case: GitHub Pages is case-sensitive.
+      - run: python herramientas/verificar_enlaces.py
