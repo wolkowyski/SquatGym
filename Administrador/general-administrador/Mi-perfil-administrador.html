@@ -714,7 +714,7 @@
                 >
                   <div class="w-48 flex justify-end mb-2">
                     <button
-                      class="w-8 h-8 bg-error rounded-full border-2 border-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-90 transition-transform"
+                      class="w-8 h-8 bg-error rounded-full border-2 border-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-90 transition-transform hidden"
                       id="delete-photo-btn-new"
                       title="Eliminar foto"
                       type="button"
@@ -730,7 +730,7 @@
                     id="upload-container"
                   >
                     <div
-                      class="flex flex-col items-center gap-2 pointer-events-none hidden"
+                      class="flex flex-col items-center gap-2 pointer-events-none"
                     >
                       <span
                         class="material-symbols-outlined text-4xl text-on-surface-variant/50 group-hover:text-primary/70 transition-colors"
@@ -750,9 +750,8 @@
                     />
                     <img
                       alt="Previsualización del perfil"
-                      class="absolute inset-0 w-full h-full object-cover rounded-full"
+                      class="absolute inset-0 w-full h-full object-cover rounded-full hidden"
                       id="profile-preview-img"
-                      src="../../assets/img/foto-del-administrador.png"
                     />
                   </div>
                   <h2
